@@ -4,13 +4,37 @@ on:
   # for manual workflow trigger
   workflow_dispatch:
   schedule:
-    # runs at 12 AM UTC (5:30 AM IST)
+    # runs at 15:00 UTC (00:00 KST)
     - cron: "0 15 * * *"
+
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: WakaReadme DevMetrics
     runs-on: ubuntu-latest
     steps:
-      - uses: athul/waka-readme@master # this action name
-        with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update README with WakaTime OAuth stats
+        env:
+          WAKATIME_ACCESS_TOKEN: ${{ secrets.WAKATIME_ACCESS_TOKEN }}
+          WAKATIME_CLIENT_ID: ${{ secrets.WAKATIME_CLIENT_ID }}
+          WAKATIME_CLIENT_SECRET: ${{ secrets.WAKATIME_CLIENT_SECRET }}
+          WAKATIME_REFRESH_TOKEN: ${{ secrets.WAKATIME_REFRESH_TOKEN }}
+          WAKATIME_REDIRECT_URI: ${{ secrets.WAKATIME_REDIRECT_URI }}
+        run: python3 .github/scripts/update_waka_readme.py
+
+      - name: Commit and push updated README
+        run: |
+          if git diff --quiet README.md; then
+            echo "No changes to README.md"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Updated waka-readme graph with new metrics"
+          git push
