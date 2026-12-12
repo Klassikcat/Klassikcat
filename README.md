@@ -4,7 +4,7 @@
 ![Golang](https://img.shields.io/badge/golang-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/kubernetes-326CE5.svg?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![Fedora](https://img.shields.io/badge/Fedora-51A2DA.svg?style=for-the-badge&logo=fedora&logoColor=white)
-![PyTorch](https://img.shields.io/badge/torch-%23EE4C2C.svg?style=for-the-badge&logo=pytorch&logoColor=white)
+![Pi Sdk](https://img.shields.io/badge/Pi%20SDK-000000.svg?style=for-the-badge&logo=pi&logoColor=white)
 ![TensorRT](https://img.shields.io/badge/tensorrt-%234A7C12.svg?style=for-the-badge&logo=nvidia&logoColor=white)
 ![Datadog](https://img.shields.io/badge/datadog-%23632CA6.svg?style=for-the-badge&logo=datadog&logoColor=white)
 
