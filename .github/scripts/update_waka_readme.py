@@ -175,6 +175,38 @@ def make_graph(percent: float, width: int = BAR_WIDTH) -> str:
     return bar.ljust(width, BLOCKS[0])[:width]
 
 
+HARNESSES = {
+    "pi": "Pi", "claude code": "Claude Code", "opencode": "OpenCode",
+    "opencode cli": "OpenCode", "codex cli": "Codex CLI", "codex exec": "Codex Exec",
+    "codex vscode": "Codex VS Code", "gemini cli": "Gemini CLI", "amp cli": "Amp CLI",
+    "antigravity cli": "Antigravity CLI", "antigravity desktop": "Antigravity Desktop",
+    "open design": "Open Design",
+}
+
+
+def render_ai(data: dict) -> str:
+    editors = data.get("editors") or []
+    seconds = next((c["total_seconds"] for c in data.get("categories") or []
+                    if c["name"] == "AI Coding" and c.get("total_seconds") is not None), None)
+    if seconds is None and editors and all("ai_coding_seconds" in e for e in editors):
+        seconds = sum(float(e["ai_coding_seconds"] or 0) for e in editors)
+
+    metrics = []
+    if seconds is not None:
+        hours, minutes = divmod(int(float(seconds) // 60), 60)
+        metrics.append(f"**AI Coding:** {hours}h {minutes}m")
+    harnesses = [e for e in editors if e["name"].casefold() in HARNESSES]
+    if harnesses:
+        top = max(harnesses, key=lambda e: float(e["percent"]))
+        name = HARNESSES[top["name"].casefold()]
+        metrics.append(f"**Primary harness:** {name} ({float(top['percent']):.2f}% of editor time)")
+    if not metrics:
+        return ""
+
+    period = STATS_RANGE.replace("_", " ").capitalize()
+    return f"🤖 **{period}** · " + " · ".join(metrics) + "\n\n"
+
+
 def render_stats(languages: list[dict], limit: int = LANG_COUNT) -> str:
     top_langs = languages[:limit]
     if not top_langs:
@@ -220,12 +252,13 @@ def update_readme(readme_path: Path, rendered_block: str, section_name: str = SE
 
 def main() -> int:
     payload = fetch_stats()
-    languages = payload.get("data", {}).get("languages") or []
+    data = payload.get("data", {})
+    languages = data.get("languages") or []
     if not languages:
         print("No WakaTime language stats returned for range; skipping README update.")
         return 0
 
-    rendered = render_stats(languages, limit=LANG_COUNT)
+    rendered = render_ai(data) + render_stats(languages, limit=LANG_COUNT)
     changed = update_readme(README_PATH, rendered, section_name=SECTION_NAME)
     if changed:
         print(f"Updated {README_PATH} with {min(len(languages), LANG_COUNT)} languages.")
