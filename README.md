@@ -11,14 +11,14 @@
   
 <!--START_SECTION:waka-->
 
-🤖 **Last 7 days** · **AI Coding:** 45h 43m · **Primary harness:** Pi (60.32% of editor time)
+🤖 **Last 7 days** · **AI Coding:** 42h 20m · **Primary harness:** Pi (58.97% of editor time)
 
 ```txt
-Other          84 hrs 27 mins        ██████████████████▒░░░░░░   72.76 %
-Go             13 hrs 7 mins         ██▓░░░░░░░░░░░░░░░░░░░░░░   11.30 %
-Markdown       6 hrs 20 mins         █▒░░░░░░░░░░░░░░░░░░░░░░░   05.46 %
-TypeScript     5 hrs 23 mins         █░░░░░░░░░░░░░░░░░░░░░░░░   04.64 %
-JSON           1 hr 9 mins           ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.00 %
+Other          78 hrs 23 mins        ██████████████████▓░░░░░░   75.15 %
+Go             9 hrs 58 mins         ██▒░░░░░░░░░░░░░░░░░░░░░░   09.57 %
+Markdown       5 hrs 15 mins         █▒░░░░░░░░░░░░░░░░░░░░░░░   05.04 %
+TypeScript     5 hrs 12 mins         █▒░░░░░░░░░░░░░░░░░░░░░░░   04.99 %
+YAML           1 hr 1 min            ▒░░░░░░░░░░░░░░░░░░░░░░░░   00.98 %
 ```
 
 <!--END_SECTION:waka-->
